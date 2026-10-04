@@ -1,0 +1,11 @@
+export class DatabaseConnectionExceptions extends Error{
+    constructor(message:string,error:Error){
+        super(message);
+        this.name="DatabaseConnectionException";
+        this.stack=error.stack;
+        this.message=`${message}:${error.message}`;
+        
+
+    }
+
+}

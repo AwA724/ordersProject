@@ -1,0 +1,31 @@
+id,Type,Flavor,Filling,Size,Layers,Frosting Type,Frosting Flavor,Decoration Type,Decoration Color,Custom Message,Shape,Allergies,Special Ingredients,Packaging Type,Price,Quantity
+1,Birthday Cake,Chocolate,Chocolate Ganache,Medium,2,Buttercream,Vanilla,Sprinkles,Blue,Happy Birthday Ali,Round,None,Chocolate Chips,Cake Box,35.00,1
+2,Wedding Cake,Vanilla,Strawberry Jam,Large,3,Fondant,Vanilla,Flowers,White,Congratulations,Square,Nuts,Fresh Strawberries,Premium Box,120.00,1
+3,Cupcake,Red Velvet,Cream Cheese,Small,1,Cream Cheese,Vanilla,Sugar Pearls,Red,Best Wishes,Round,Dairy,None,Cupcake Box,4.50,12
+4,Anniversary Cake,Lemon,Lemon Curd,Medium,2,Buttercream,Lemon,Heart Topper,Pink,Happy Anniversary,Heart,Eggs,Lemon Zest,Cake Box,45.00,1
+5,Custom Cake,Vanilla,Caramel,Large,2,Fondant,Caramel,Edible Image,Gold,Welcome Home,Rectangle,Gluten,Caramel Pieces,Premium Box,70.00,1
+6,Cheesecake,Blueberry,Blueberry Compote,Medium,1,Whipped Cream,Vanilla,Fresh Fruit,Purple,Enjoy,Round,Dairy,Fresh Blueberries,Cake Box,30.00,2
+7,Graduation Cake,Chocolate,Vanilla Cream,Large,2,Buttercream,Chocolate,Graduation Cap,Black,Congratulations Sara,Square,None,Dark Chocolate,Cake Box,60.00,1
+8,Baby Shower Cake,Vanilla,Raspberry Jam,Medium,2,Fondant,Vanilla,Baby Shoes,Pink,Welcome Baby,Round,Nuts,Raspberry Pieces,Premium Box,55.00,1
+9,Cupcake,Chocolate,Caramel,Small,1,Buttercream,Chocolate,Sprinkles,Brown,Thank You,Round,None,Caramel Drizzle,Cupcake Box,5.00,6
+10,Holiday Cake,Red Velvet,Cream Cheese,Large,3,Fondant,Vanilla,Snowflakes,White,Happy Holidays,Square,Dairy,Coconut Flakes,Premium Box,85.00,1
+11,Birthday Cake,Vanilla,Chocolate Ganache,Large,2,Buttercream,Chocolate,Balloons,Blue,Happy Birthday Omar,Round,None,Chocolate Chips,Cake Box,55.00,1
+12,Wedding Cake,Red Velvet,Cream Cheese,Large,4,Fondant,Vanilla,Sugar Flowers,White,Forever Together,Round,Dairy,Edible Pearls,Premium Box,180.00,1
+13,Cupcake,Vanilla,Strawberry Cream,Small,1,Buttercream,Strawberry,Sprinkles,Pink,Happy Birthday,Round,None,Fresh Strawberries,Cupcake Box,4.00,24
+14,Anniversary Cake,Chocolate,Caramel,Medium,2,Chocolate Ganache,Chocolate,Heart Topper,Red,Happy Anniversary,Heart,Nuts,Caramel Pieces,Cake Box,50.00,1
+15,Custom Cake,Coffee,Coffee Cream,Large,3,Fondant,Coffee,Edible Image,Brown,Best Dad Ever,Rectangle,Dairy,Coffee Beans,Premium Box,90.00,1
+16,Cheesecake,Strawberry,Strawberry Compote,Medium,1,Whipped Cream,Vanilla,Fresh Fruit,Red,Enjoy Your Day,Round,Dairy,Fresh Strawberries,Cake Box,32.00,2
+17,Graduation Cake,Vanilla,Chocolate Cream,Large,2,Fondant,Chocolate,Graduation Cap,Black,Congratulations Ahmad,Square,None,Dark Chocolate,Cake Box,65.00,1
+18,Baby Shower Cake,Lemon,Lemon Curd,Medium,2,Buttercream,Lemon,Baby Bottle,Blue,Welcome Baby Adam,Round,Eggs,Lemon Zest,Premium Box,58.00,1
+19,Cupcake,Chocolate,Vanilla Cream,Small,1,Buttercream,Vanilla,Chocolate Stars,Gold,Thank You,Round,None,Chocolate Chips,Cupcake Box,4.50,18
+20,Holiday Cake,Vanilla,Blueberry Jam,Large,3,Fondant,Vanilla,Snowflakes,Blue,Happy New Year,Square,Nuts,Fresh Blueberries,Premium Box,88.00,1
+21,Birthday Cake,Red Velvet,Cream Cheese,Medium,2,Buttercream,Vanilla,Candles,Purple,Happy Birthday Layla,Round,Dairy,Edible Pearls,Cake Box,42.00,1
+22,Custom Cake,Chocolate,Hazelnut Cream,Large,3,Fondant,Chocolate,Edible Logo,Black,Team Celebration,Rectangle,Nuts,Hazelnuts,Premium Box,110.00,2
+23,Cupcake,Lemon,Lemon Cream,Small,1,Buttercream,Lemon,Sugar Flowers,Yellow,Congratulations,Round,Eggs,Lemon Zest,Cupcake Box,3.75,12
+24,Anniversary Cake,Vanilla,Raspberry Jam,Medium,2,Fondant,Vanilla,Roses,Red,Ten Years Together,Heart,None,Fresh Raspberries,Premium Box,62.00,1
+25,Birthday Cake,Chocolate,Peanut Butter,Large,2,Chocolate Ganache,Chocolate,Candies,Orange,Happy Birthday Jad,Square,Peanuts,Chocolate Pieces,Cake Box,68.00,1
+26,Cheesecake,Mango,Mango Compote,Medium,1,Whipped Cream,Vanilla,Fresh Fruit,Orange,Sweet Celebration,Round,Dairy,Fresh Mango,Cake Box,35.00,1
+27,Graduation Cake,Chocolate,Chocolate Ganache,Large,3,Fondant,Vanilla,Certificate,Blue,Class of 2026,Rectangle,None,Chocolate Chips,Premium Box,95.00,1
+28,Baby Shower Cake,Vanilla,Strawberry Jam,Large,2,Buttercream,Strawberry,Teddy Bear,Pink,Welcome Little One,Round,Dairy,Fresh Strawberries,Cake Box,72.00,1
+29,Cupcake,Red Velvet,Cream Cheese,Small,1,Cream Cheese,Vanilla,Heart Sprinkles,Red,With Love,Round,Dairy,None,Cupcake Box,5.00,30
+30,Custom Cake,Coconut,Coconut Cream,Medium,2,Fondant,Vanilla,Tropical Flowers,Green,Happy Summer,Round,Nuts,Coconut Flakes,Premium Box,75.00,1
