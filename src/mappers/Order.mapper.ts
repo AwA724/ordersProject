@@ -60,6 +60,27 @@ export class SQLiteOrderMapper implements IMapper<{data:SQLiteOrder,item:IIdenti
     }
 
     }
+    export class JasonRequestOrderMapper implements IMapper<any,IdentifiableOrderItem>{
+
+        constructor(private itemMapper:IMapper<any,IIdentifiableItem>){
+
+        }
+        map(data: any): IdentifiableOrderItem {
+            if(!data.item){
+                throw new Error("Item is required");
+            }
+            const item=this.itemMapper.map(data.item);
+            const order=OrderBuilder.newBuilder().setId(data.id).setPrice(data.price).setQuantity(data.quantity).setItem(item).build();
+            return IdentifiableOrderItemBuilder.newBuilder().setOrder(order).setItem(item).build();
+        }
+        reverseMap(data: IdentifiableOrderItem) {
+            return {
+                category:data.getItem().getCategory(),
+                ...data
+            }
+        }
+        
+    }
         
     
 

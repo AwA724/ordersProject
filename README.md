@@ -154,3 +154,15 @@ npx tsc --noEmit
 ```
 
 The `npm test` script is currently a placeholder and exits with an error. `tests/example.test.ts` does not contain tests yet. Add focused tests for the parser, mappers, builders, and repository implementation as those parts are completed.
+
+## User authentication
+
+The HTTP API supports user registration at `POST /users`, login at
+`POST /auth/login`, and logout at `POST /auth/logout`. Passwords are stored as
+scrypt hashes. Login returns a bearer token that expires after 24 hours; send
+it in the `Authorization: Bearer <token>` header for user profile and order
+operations. User profile operations are available at `/users/me`.
+
+The user API specification is in `docs/OpenApi.yaml` and its Swagger UI is
+available at `/user-api-docs`. The existing order API documentation remains
+separate.

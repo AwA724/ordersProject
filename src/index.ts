@@ -1,40 +1,88 @@
-import logger from "./util/logger";
-import { readCSVFile, writeCSVFile } from "./util/parser";
-import { CakeBuilder, IdentifiableCakeBuilder } from "./model/builders/cake.builder";
-
-
-import { OrderMapper } from "./mappers/Order.mapper";
-import { CakeOrderRepository } from "./repository/file/Cake.order";
+console.log("INDEX FILE STARTED");
 import config from "./config";
-import { open } from "sqlite";
-import sqlite3 = require("sqlite3");
+import express from "express";
+import logger from "./util/logger";
+import helmet from "helmet";
+import bodyParser from "body-parser";
+
+import routes from "./routes";
+
+import swaggerUi from "swagger-ui-express";
+import swaggerSpec from "./swagger";
+import userSwaggerSpec from "./userSwagger";
+import { HttpException } from "./util/exceptions/http/HttpException";
+import { authenticate } from "./middlewares/auth";
 
 
-import { OrderRepository, OrderRepository as SqliteOrderRepository } from "./repository/sqlite/Order.repository";
-import { CakeRepository } from "./repository/sqlite/Cake.order.repository";
-import { IdentifiableCake } from "./model/Cake.model";
-import { IdentifiableOrderItemBuilder, OrderBuilder } from "./model/builders/Order.builder";
-import { ItemCategory } from "./model/item.model";
-import { DBMode, RepositoryFactory } from "./repository/Repository.factory";
+const app = express();
+console.log("HELLO! Express app was created");
+// add middleware
 
-async function main(){
-const path = config.storagePath.csv.cake;
-const repository=new CakeOrderRepository(path);
-const data= await repository.get("1");
-logger.info("list of orders %o",data);
+app.use(requestLogger);
 
-}
-main();
-async function DBSandBox(){
-  const dbOrder= await RepositoryFactory.create(DBMode.SQLITE,ItemCategory.Cake) as OrderRepository;
- await  dbOrder.init();
-  //create identifiable cake
-  const cake=CakeBuilder.newBuilder().setType("Birthday").setFlavor("Choclate").setFilling("Vanila").setSize(10).setLayers(2).setFrostingType("Buttercream").setFrostingFlavor("Vanilla").setDecorationType("Sprinkles").setDecorationColor("Blue").setCustomMessage("Happy Birthday").setShape("Round").setAllergies("None").setSpecialIngredients("None").setPackagingType("Box").build();
-  const idCake=IdentifiableCakeBuilder.newBuilder().setCake(cake).setId("17").build();
-  //create identifiable order
-  const order=OrderBuilder.newBuilder().setItem(idCake).setPrice(100).setQuantity(1).setId("123").build();
-  const idOrder=IdentifiableOrderItemBuilder.newBuilder().setItem(idCake).setOrder(order).build();
- await dbOrder.create(idOrder);
-console.log(await dbOrder.get(idOrder.getId()));
-}
 
+app.use(authenticate);
+
+// 1. SECURITY
+app.use(helmet());
+
+// 2. BODY PARSING
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({ extended: true }));
+
+
+// 4. SWAGGER DOCUMENTATION
+app.use(
+    "/api-docs",
+    swaggerUi.serve,
+    swaggerUi.setup(swaggerSpec)
+);
+app.use(
+    "/user-api-docs",
+    swaggerUi.serve,
+    swaggerUi.setup(userSwaggerSpec)
+);
+
+// 5. API ROUTES
+app.use("/", routes);
+
+// 6. HANDLE UNKNOWN ROUTES (404)
+app.use((req, res) => {
+    res.status(404).json({
+        error: "Not Found"
+    });
+});
+
+// 7. GLOBAL ERROR HANDLER
+app.use((
+    err: unknown,
+    req: express.Request,
+    res: express.Response,
+    next: express.NextFunction
+) => {
+    if (err instanceof HttpException) {
+        const httpException = err as HttpException;
+
+        logger.error("%s [%d]\"%s\"%o",HttpException.name,httpException.status,httpException.details
+        );
+
+        res.status(httpException.status).json({
+            message:httpException.message,
+            details:httpException.details||undefined
+        });
+
+    } else {
+        logger.error("Internal Server Error");
+
+        res.status(500).json({
+            error: "Internal Server Error"
+        });
+    }
+});
+
+// 8. START EXPRESS SERVER
+app.listen(config.port, config.host, () => {
+    console.log(
+        `Server is running on http://${config.host}:${config.port}`
+    );
+});

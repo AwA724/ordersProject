@@ -1,8 +1,9 @@
-import config from "config";
+import config from "../../config";
 import { Database as SqliteDatabase, open } from "sqlite";
 import { Database, Statement } from "sqlite3";
 import { DatabaseConnectionExceptions } from "../../util/exceptions/DatabaseConnectionException";
 import logger from "../../util/logger";
+import sqlite3 from "sqlite3";
 
 export class ConnectionManager {
     private static db: SqliteDatabase<Database, Statement> | null = null;
@@ -15,8 +16,8 @@ export class ConnectionManager {
         if (this.db === null) {
             try {
                 this.db = await open({
-                filename: config.storagePath.sqlite,
-                driver: Database
+                filename: config.storagePath.sqlite.orders,
+                driver: sqlite3.Database
             });
             } catch (error:unknown
             ) {
