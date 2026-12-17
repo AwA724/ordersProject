@@ -18,3 +18,17 @@ jobs:
     steps:
       - name: Goodbye message
         run: echo "Goodbye from GitHub Actions!"
+      
+
+
+    steps:   
+      - run: npm test
+      - run: npm run build 
+      - run: npm install
+
+
+
+  
+
+
+
