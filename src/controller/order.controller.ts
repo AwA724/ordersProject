@@ -1,8 +1,6 @@
 import { Request, Response, NextFunction } from "express";
 import { OrderManagementService } from "../services/orderManagment.service";
-import { ApiException } from "../util/exceptions/http/HttpException";
 import { IIdentifiableOrderItem } from "../model/IOrder";
-
 import { JsonRequestFactory } from "../mappers";
 import logger from "../util/logger";
 import { BadRequestException } from "../util/exceptions/http/BadRequestException";
