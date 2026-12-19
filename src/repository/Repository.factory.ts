@@ -25,7 +25,7 @@ export class RepositoryFactory {
                     default:
                         throw new Error("Unsupported category");
                 }
-            case DBMode.FILE:
+         //   case DBMode.FILE:
                 switch (category) {
                     case ItemCategory.Cake:
                         return new CakeOrderRepository(config.storagePath.csv.cake);

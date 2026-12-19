@@ -2,4 +2,4 @@ node_modules/
 build/
 logs/
 .env
-src/Data/orders.db
+*.db
