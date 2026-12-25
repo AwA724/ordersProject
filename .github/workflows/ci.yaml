@@ -11,24 +11,13 @@ jobs:
     steps:
       - name: Welcome message
         run: echo "Welcome to GitHub Actions!"
+
       - name: List files
         run: ls -a
+
   good_bye:
     runs-on: ubuntu-latest
     steps:
       - name: Goodbye message
-        run: echo "Goodbye from GitHub Actions!"
-      
-
-
-    steps:   
-      - run: npm test
-      - run: npm run build 
-      - run: npm install
-
-
-
-  
-
-
-
+        run: echo "Goodbye from GitHub Actions!"git add .github/workflows/ci.yaml
+ 
