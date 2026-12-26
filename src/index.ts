@@ -12,12 +12,12 @@ import swaggerSpec from "./swagger";
 import userSwaggerSpec from "./userSwagger";
 import { HttpException } from "./util/exceptions/http/HttpException";
 import { authenticate } from "./middlewares/auth";
+import { requestLogger } from "./middlewares/requestLogger";
 
 
 const app = express();
 console.log("HELLO! Express app was created");
 // add middleware
-
 app.use(requestLogger);
 
 

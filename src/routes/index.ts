@@ -14,7 +14,7 @@ const routes=Router();
 routes.use('/orders',authenticate,router);
 routes.use('/users',UserRoutes);
 routes.use('/auth',router);
-routes.use('/admin',authenticate,hasRole([ROLE.admin]),AdminRoutes);
+//routes.use('/admin',authenticate,hasRole([ROLE.admin]),AdminRoutes);
 
 
 

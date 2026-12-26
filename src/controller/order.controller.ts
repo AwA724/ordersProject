@@ -75,7 +75,7 @@ export class OrderController{
 }
 public async deleteOrder(req: Request, res: Response): Promise<void> {
     const { id } = req.params;
-    if (!id) {
+    if (typeof id !== "string" || id.trim() === "") {
         throw new BadRequestException("Id is required to delete an order",{
             idNotDefined:true
 
